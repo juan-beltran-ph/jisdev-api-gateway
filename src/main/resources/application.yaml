@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Habilita discovery locator para generar rutas automáticamente desde Eureka
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    # Fuerza a Eureka a usar la IP en vez del nombre DNS del equipo
+    #prefer-ip-address: true
+    # Si el nombre de tu equipo no resuelve (p. ej. 'Latitude5420.mshome.net'),
+    # fijamos el hostname a 'localhost' para evitar java.net.UnknownHostException.
+    hostname: localhost
+server:
+  port: 8080
